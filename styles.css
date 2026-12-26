@@ -1,0 +1,395 @@
+:root {
+    --bg-blush: #ffe8f1;
+    --bg-soft: #ffd6e6;
+    --card-bg: rgba(255, 251, 253, 0.94);
+    --rose-primary: #ff4f8b;
+    --rose-deep: #c81d5a;
+    --rose-soft: #ffb5d0;
+    --rose-tint: #fff0f6;
+    --ink-main: #4e2a3a;
+    --ink-muted: #8a586e;
+
+    --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    color: var(--ink-main);
+    background-color: var(--bg-blush);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.72) 0%, transparent 46%),
+        radial-gradient(circle at 82% 82%, rgba(255, 179, 206, 0.45) 0%, transparent 50%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 133, 179, 0.055) 0px,
+            rgba(255, 133, 179, 0.055) 24px,
+            transparent 24px,
+            transparent 48px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 133, 179, 0.055) 0px,
+            rgba(255, 133, 179, 0.055) 24px,
+            transparent 24px,
+            transparent 48px
+        );
+}
+
+#kittyCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.page-wrapper {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: max(4.25rem, calc(env(safe-area-inset-top) + 3.5rem));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(2.25rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+    padding-left: max(1rem, env(safe-area-inset-left));
+}
+
+.letter-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    background: var(--card-bg);
+    border: 2.5px dashed var(--rose-soft);
+    border-radius: clamp(22px, 4vw, 32px);
+    padding: clamp(2.4rem, 5vw, 3.1rem) clamp(1.25rem, 4.5vw, 2.75rem) clamp(1.75rem, 4vw, 2.4rem);
+    box-shadow:
+        0 16px 40px rgba(200, 29, 90, 0.14),
+        0 0 0 6px rgba(255, 255, 255, 0.72);
+    animation: cardFloatIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@supports (backdrop-filter: blur(6px)) {
+    @media (hover: hover) and (pointer: fine) {
+        .letter-card {
+            background: rgba(255, 251, 253, 0.88);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+    }
+}
+
+@keyframes cardFloatIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: clamp(1.4rem, 3.5vw, 2rem);
+}
+
+.kitty-badge {
+    width: clamp(82px, 18vw, 106px);
+    height: clamp(67px, 14.8vw, 87px);
+    margin: clamp(-4.6rem, -9vw, -3.7rem) auto 0.65rem;
+    filter: drop-shadow(0 6px 10px rgba(255, 79, 139, 0.22));
+    animation: kittyBob 3.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.kitty-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes kittyBob {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+.card-dedication {
+    display: inline-block;
+    padding: 0.28rem 0.9rem;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-display);
+    font-size: clamp(0.88rem, 2.2vw, 0.98rem);
+    font-weight: 500;
+    color: var(--rose-deep);
+    background: var(--rose-tint);
+    border: 1.5px solid var(--rose-soft);
+    border-radius: 999px;
+}
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--rose-deep);
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 0 #ffffff;
+}
+
+.card-tag {
+    margin-top: 0.4rem;
+    font-size: clamp(0.9rem, 2.3vw, 0.98rem);
+    font-weight: 600;
+    color: var(--ink-muted);
+}
+
+.letter-body {
+    max-width: 58ch;
+    margin: 0 auto;
+}
+
+.letter-body p {
+    font-size: clamp(0.98rem, 2.5vw, 1.07rem);
+    line-height: 1.78;
+    color: var(--ink-main);
+    margin-bottom: 1.2rem;
+    text-wrap: pretty;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.letter-body p.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-body p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-closing {
+    margin-top: 1.6rem;
+    padding: clamp(0.85rem, 2.5vw, 1.05rem) clamp(1rem, 3vw, 1.3rem);
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.06rem, 3vw, 1.26rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--rose-deep);
+    background: linear-gradient(135deg, #fff0f6, #ffe3ee);
+    border-radius: 18px;
+    border: 1.5px solid var(--rose-soft);
+}
+
+.card-footer {
+    margin-top: clamp(1.6rem, 4vw, 2.1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.card-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn-kitty,
+.btn-sparkle {
+    font-family: var(--font-display);
+    font-size: clamp(0.93rem, 2.4vw, 0.98rem);
+    font-weight: 500;
+    min-height: 48px;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-kitty:focus-visible,
+.btn-sparkle:focus-visible {
+    outline: 3px solid var(--rose-primary);
+    outline-offset: 3px;
+}
+
+.btn-kitty {
+    padding: 0.78rem 1.65rem;
+    border: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff5c93, #e62668);
+    box-shadow: 0 8px 18px rgba(230, 38, 104, 0.26);
+}
+
+.btn-kitty:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 22px rgba(230, 38, 104, 0.34);
+}
+
+.btn-kitty:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-kitty:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.btn-sparkle {
+    padding: 0.75rem 1.4rem;
+    border: 2px solid var(--rose-soft);
+    color: var(--rose-deep);
+    background: #ffffff;
+}
+
+.btn-sparkle:hover {
+    background: var(--rose-tint);
+    transform: translateY(-2px);
+}
+
+.btn-sparkle:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.status-hint {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-align: center;
+    min-height: 1.3em;
+}
+
+.status-hint--success {
+    color: #b41850;
+}
+
+/* Teléfonos pequeños */
+@media (max-width: 520px) {
+    .page-wrapper {
+        padding-top: max(3.9rem, calc(env(safe-area-inset-top) + 3.2rem));
+        padding-left: max(0.85rem, env(safe-area-inset-left));
+        padding-right: max(0.85rem, env(safe-area-inset-right));
+    }
+
+    .letter-card {
+        box-shadow:
+            0 12px 28px rgba(200, 29, 90, 0.14),
+            0 0 0 4px rgba(255, 255, 255, 0.75);
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .btn-kitty,
+    .btn-sparkle {
+        width: 100%;
+    }
+}
+
+/* Modo horizontal en móviles */
+@media (max-height: 540px) and (orientation: landscape) {
+    .page-wrapper {
+        align-items: flex-start;
+        padding-top: 3.4rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .kitty-badge {
+        width: 78px;
+        height: 64px;
+        margin-top: -3.4rem;
+    }
+}
+
+/* Preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .letter-card,
+    .kitty-badge {
+        animation: none;
+    }
+
+    .letter-body p {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Impresión directa del navegador como respaldo limpio */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        min-height: auto;
+    }
+
+    #kittyCanvas,
+    .card-footer {
+        display: none !important;
+    }
+
+    .page-wrapper {
+        min-height: auto;
+        padding: 0;
+        display: block;
+    }
+
+    .letter-card {
+        max-width: 100%;
+        box-shadow: none;
+        border: 2px solid #ffb5d0;
+        background: #fffbfd;
+        padding: 1.5rem 2rem;
+        animation: none;
+    }
+
+    .kitty-badge {
+        margin: 0 auto 0.5rem;
+        animation: none;
+        filter: none;
+    }
+
+    .letter-body p {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

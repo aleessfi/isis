@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffe8f1">
+    <meta name="description" content="Una cartita de Navidad muy especial para ti, Isis.">
+    <title>Para ti, Isis — Feliz Navidad 🎀</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffe6f0'/%3E%3Cellipse cx='20' cy='32' rx='13' ry='10' fill='%23ff3b7a' stroke='%23c81d5a' stroke-width='2.5'/%3E%3Cellipse cx='44' cy='32' rx='13' ry='10' fill='%23ff3b7a' stroke='%23c81d5a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff6b9d' stroke='%23c81d5a' stroke-width='2.5'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+
+<body>
+    <!-- Fondo animado y fuegos artificiales de Hello Kitty -->
+    <canvas id="kittyCanvas" aria-hidden="true"></canvas>
+
+    <main class="page-wrapper">
+        <article class="letter-card" aria-label="Carta de Navidad para Isis">
+            <header class="card-header">
+                <div class="kitty-badge" aria-hidden="true">
+                    <svg viewBox="0 0 140 115" class="kitty-svg" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Orejas -->
+                        <path d="M26 52 L18 14 C17 10 22 8 26 11 L52 32 Z" fill="#ffffff" stroke="#ff7aa8" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M114 52 L122 14 C123 10 118 8 114 11 L88 32 Z" fill="#ffffff" stroke="#ff7aa8" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- Cabeza -->
+                        <ellipse cx="70" cy="66" rx="52" ry="41" fill="#ffffff" stroke="#ff7aa8" stroke-width="3.5"/>
+                        <!-- Moño clásico -->
+                        <g transform="translate(96, 28) rotate(22)">
+                            <ellipse cx="-14" cy="0" rx="13" ry="10" fill="#ff3b7a" stroke="#d91e5b" stroke-width="2.5"/>
+                            <ellipse cx="14" cy="0" rx="13" ry="10" fill="#ff3b7a" stroke="#d91e5b" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="6.5" fill="#ff5c93" stroke="#d91e5b" stroke-width="2.5"/>
+                        </g>
+                        <!-- Ojos -->
+                        <ellipse cx="48" cy="68" rx="4.2" ry="5.5" fill="#4a2033"/>
+                        <ellipse cx="92" cy="68" rx="4.2" ry="5.5" fill="#4a2033"/>
+                        <!-- Brillo en ojos -->
+                        <circle cx="46.5" cy="66" r="1.4" fill="#ffffff"/>
+                        <circle cx="90.5" cy="66" r="1.4" fill="#ffffff"/>
+                        <!-- Mejillas -->
+                        <ellipse cx="36" cy="76" rx="6.5" ry="3.8" fill="#ffb3ce" opacity="0.75"/>
+                        <ellipse cx="104" cy="76" rx="6.5" ry="3.8" fill="#ffb3ce" opacity="0.75"/>
+                        <!-- Nariz -->
+                        <ellipse cx="70" cy="75" rx="5.2" ry="3.6" fill="#ffd24c" stroke="#e5a910" stroke-width="1.8"/>
+                        <!-- Bigotes izquierdos -->
+                        <line x1="8" y1="62" x2="26" y2="66" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                        <line x1="6" y1="73" x2="25" y2="74" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                        <line x1="10" y1="84" x2="27" y2="81" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- Bigotes derechos -->
+                        <line x1="132" y1="62" x2="114" y2="66" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                        <line x1="134" y1="73" x2="115" y2="74" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                        <line x1="130" y1="84" x2="113" y2="81" stroke="#ff7aa8" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="card-dedication">Para ti, Isis</p>
+                <h1 class="card-title">¡Feliz Navidad!</h1>
+                <p class="card-tag">Una cartita navideña hecha con cariño para ti</p>
+            </header>
+
+            <section id="letterBody" class="letter-body">
+                <p>Hola Isis, feliz Navidad. Hace poco que te conocí, pero desde ahí te he agarrado mucho, mucho cariño.
+                    Te escribo una carta ya que vives muy lejos de mí como pa darte algo; ash, ojalá vivieras cerca de mí
+                    pa irte a ver siempre de los siempres y darte muchos abrazos y besitos por toda tu linda carita
+                    jeje.</p>
+                <p>Quiero desearte mucha felicidad tanto para ti y para tu familia, y que la pasaran bien en estas fechas
+                    decembrinas. Ojalá un día se me haga conocer a mis cuñadas y a mis suegros... digo, digo, a tus
+                    hermanas y a tus padres jeje; mentira, me gusta bromear con eso.</p>
+                <p>Pero igual, aprovechando esta carta, ya que no soy bueno escribiendo ni plasmando mis ideas jasdfj,
+                    quisiera conocerte más, saber qué cosas te gustan, tus intereses y muchas cosas. Y aunque tal vez nos
+                    falte mucho por descubrir del otro, hablar contigo siempre me saca una sonrisa y me alegra el rato.
+                    Ojalá pasar más Navidades contigo y que esta no sea la última.</p>
+                <p class="letter-closing">Y que por último: me gustaría conocerte más jeje 🎀</p>
+            </section>
+
+            <footer class="card-footer">
+                <div class="card-actions">
+                    <button id="btnDownloadPdf" class="btn-kitty" type="button">
+                        <span>🎀 Descargar tu cartita en PDF</span>
+                    </button>
+                    <button id="btnReplayFireworks" class="btn-sparkle" type="button" title="Lanzar más fuegos artificiales de Hello Kitty">
+                        ✨ Más fuegos de Kitty
+                    </button>
+                </div>
+                <p id="pdfStatus" class="status-hint" role="status" aria-live="polite">
+                    Toca en cualquier parte de la pantalla para lanzar más fuegos ✨
+                </p>
+            </footer>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
